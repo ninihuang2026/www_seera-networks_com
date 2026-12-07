@@ -1,6 +1,6 @@
 # www_seera-networks_com
 
-Source for the ISEKAI by Seera Networks website (English / 日本語).
+Source for the ISEKAI by SEERA Networks website (English / 日本語).
 
 With GitHub Pages turned on, it's served at **https://seera-networks.github.io/www_seera-networks_com/**. Whether it should also replace the current site at www.seera-networks.com hasn't been decided; see *Custom domain (optional)* below.
 
