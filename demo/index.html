@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: ISEKAI Portal × Lemonade | ISEKAI by SEERA Networks</title>
+<meta name="description" content="A local LLM running at home, used from a mobile device over 5G. No open ports, no VPN. ISEKAI Portal by SEERA Networks.">
+<meta name="theme-color" content="#0F1A24">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="ISEKAI by SEERA Networks">
+<meta property="og:title" content="Demo: ISEKAI Portal × Lemonade">
+<meta property="og:description" content="A local LLM running at home, used from a mobile device over 5G. No open ports, no VPN.">
+<meta property="og:url" content="https://seera-networks.com/demo/">
+<meta property="og:video" content="https://seera-networks.com/assets/isekai-portal-lemonade-demo.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="886">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap">
+<style>
+  /* Same dark look and tokens as the main site (index.html). */
+  :root {
+    color-scheme: dark;
+    --bg: #0F1A24;
+    --card: #17242F;
+    --line: #2A3B48;
+    --ink: #EDF1F3;
+    --body: #AFBEC9;
+    --muted: #7F929F;
+    --accent: #52A095;
+    --accent-soft: rgba(82, 160, 149, 0.14);
+    --display: "Space Grotesk", "IBM Plex Sans JP", Arial, sans-serif;
+    --sans: "IBM Plex Sans", "IBM Plex Sans JP", Arial, sans-serif;
+  }
+  :root[data-lang="ja"] {
+    --display: "IBM Plex Sans JP", "Space Grotesk", sans-serif;
+    --sans: "IBM Plex Sans JP", "IBM Plex Sans", sans-serif;
+  }
+  :root[data-lang="ja"] [lang="en"]:not(html) { display: none !important; }
+  :root:not([data-lang="ja"]) [lang="ja"]:not(html) { display: none !important; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  :root[data-lang="ja"] h1, :root[data-lang="ja"] h2 { letter-spacing: 0; line-height: 1.35; }
+  p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding-inline: 20px; }
+
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+  .brand .word { font: 700 20px/1 "Space Grotesk", Arial, sans-serif; color: var(--accent); }
+  .brand .by { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; margin-top: 3px; }
+  .lang { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: var(--muted); font: 600 13px/1 var(--sans); padding: 8px 12px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+
+  main { padding-block: 48px 64px; }
+  .demo { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .video-frame { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #000; aspect-ratio: 886 / 1920; max-height: 78vh; margin-inline: auto; }
+  .video-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  .eyebrow { font: 600 13px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  h1 { font-size: clamp(30px, 4.4vw, 44px); margin-bottom: 18px; }
+  .lead { color: var(--body); font-size: 18px; margin-bottom: 26px; }
+  .points li { position: relative; padding-left: 26px; color: var(--body); margin-bottom: 12px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+  .points strong { color: var(--ink); font-weight: 600; }
+  .beyond { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--body); }
+  .beyond strong { color: var(--ink); }
+  .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #0B1418; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    main { padding-block: 28px 48px; }
+    .demo { grid-template-columns: 1fr; gap: 32px; }
+    .video-frame { width: min(100%, 340px); }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ISEKAI home"><span class="word">ISEKAI</span><span class="by"><span lang="en">by SEERA Networks</span><span lang="ja">セーラ・ネットワークス</span></span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap demo">
+    <div class="video-frame">
+      <!-- #t=0.1 makes mobile Safari show the first frame instead of a blank box. -->
+      <video controls playsinline preload="metadata" src="../assets/isekai-portal-lemonade-demo.mp4#t=0.1">
+        <a href="../assets/isekai-portal-lemonade-demo.mp4"><span lang="en">Download the demo video (MP4)</span><span lang="ja">デモ動画をダウンロード（MP4）</span></a>
+      </video>
+    </div>
+
+    <div>
+      <p class="eyebrow"><span lang="en">Demo · ISEKAI Portal × Lemonade</span><span lang="ja">デモ · ISEKAI Portal × Lemonade</span></p>
+      <h1><span lang="en">Your AI stays at home. You don't have to.</span><span lang="ja">AIは自宅に。あなたはどこへでも。</span></h1>
+      <p class="lead"><span lang="en">An open model runs on a PC at home with Lemonade. ISEKAI Portal connects it via a secure link to Lemonade Mobile on Android, on home Wi-Fi and then over 5G.</span><span lang="ja">自宅のPCでLemonadeがオープンモデルを動かし、ISEKAI PortalがAndroidのLemonade Mobileとセキュアなリンクでつなぎます。自宅のWi-Fiでも、外出先の5Gでも。</span></p>
+      <ul class="points">
+        <li><span lang="en"><strong>No open ports, no VPN.</strong> Both sides connect outbound; the home PC stays behind its router.</span><span lang="ja"><strong>ポート開放・VPNは不要。</strong>双方が外向きに接続するため、自宅のPCはルーターの内側のままです。</span></li>
+        <li><span lang="en"><strong>One service, not the whole network.</strong> The phone reaches the model server only.</span><span lang="ja"><strong>ネットワーク全体ではなく、1つのサービスだけ。</strong>スマホから届くのはモデルサーバーだけです。</span></li>
+        <li><span lang="en"><strong>Keeps working when the network changes.</strong> Leave home Wi-Fi and the chat carries on over 5G.</span><span lang="ja"><strong>ネットワークが変わっても途切れない。</strong>自宅のWi-Fiを離れても、5Gでそのまま会話を続けられます。</span></li>
+      </ul>
+      <p class="beyond"><span lang="en"><strong>Beyond local AI:</strong> the same link reaches robots, cameras and embedded devices in the field, so operators and apps can use them from anywhere without exposing them to the internet.</span><span lang="ja"><strong>ローカルAIだけではありません。</strong>同じリンクで、現場のロボット・カメラ・組み込み機器にも、インターネットに公開することなくどこからでもアクセスできます。</span></p>
+      <div class="cta">
+        <a class="btn primary" href="/#contact"><span lang="en">Talk to us</span><span lang="ja">お問い合わせ</span></a>
+        <a class="btn ghost" href="/#portal"><span lang="en">About ISEKAI Portal</span><span lang="ja">ISEKAI Portalについて</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© SEERA Networks</div>
+</footer>
+
+<script>
+  // Shares the language choice with the main site (same localStorage key).
+  (function () {
+    var root = document.documentElement;
+    function setLang(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      });
+      try { localStorage.setItem('isekai-lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('isekai-lang'); } catch (e) {}
+    var q = new URLSearchParams(location.search).get('lang');
+    setLang(q === 'ja' || q === 'en' ? q : (saved || ((navigator.language || '').startsWith('ja') ? 'ja' : 'en')));
+  })();
+</script>
+</body>
+</html>
